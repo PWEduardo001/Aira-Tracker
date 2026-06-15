@@ -1,0 +1,15 @@
+# Dependencies (this project has none, but just in case)
+node_modules/
+
+# SQLite database files (created at runtime by migrate/seed)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+
+# Local environment overrides
+.env
+
+# Logs / OS noise
+*.log
+.DS_Store

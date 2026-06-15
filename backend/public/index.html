@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WISER Goals — Justin's Goalbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Defer the React mount until live data has been hydrated from the API.
+     Optionally point the client at a remote API / set a token here:
+       window.WISER_API_BASE  = "http://localhost:4000";
+       window.WISER_API_TOKEN = "wiser-demo-token";  -->
+<script>window.__WISER_DEFER_MOUNT = true;</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- API client (plain JS, defines window.WiserAPI before the babel scripts run) -->
+<script src="api.js"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="page-today.jsx"></script>
+<script type="text/babel" src="page-cycle.jsx"></script>
+<script type="text/babel" src="page-who.jsx"></script>
+<script type="text/babel" src="page-goals.jsx"></script>
+<script type="text/babel" src="page-strategy.jsx"></script>
+<script type="text/babel" src="page-execution.jsx"></script>
+<script type="text/babel" src="page-review.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+
+<!-- Hydrate data from the API (falling back to the offline sample), then mount. -->
+<script type="text/babel">
+  (window.bootstrapData ? window.bootstrapData() : Promise.resolve())
+    .then(function () { window.mountWiser(); });
+</script>
+</body>
+</html>

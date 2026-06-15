@@ -1,0 +1,2 @@
+# Keeps the data/ directory in version control.
+# The SQLite database files themselves are gitignored.
